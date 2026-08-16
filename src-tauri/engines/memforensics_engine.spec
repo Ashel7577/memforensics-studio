@@ -21,7 +21,10 @@ exe = EXE(
     a.scripts,
     a.binaries,
     a.datas,
-    [],
+    # 'u' = unbuffered stdio. The desktop app reads engine output through a
+    # pipe; without this the frozen interpreter block-buffers and progress
+    # lines only appear when the stage exits, making long stages look hung.
+    [('u', None, 'OPTION')],
     name='memforensics_engine',
     debug=False,
     bootloader_ignore_signals=False,
